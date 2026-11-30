@@ -1,0 +1,41 @@
+name: CI
+
+# Runs on every PR to main (no paths filter, so docs-only PRs still get the check).
+# Never deploys: deployment lives in deploy-pages.yml and only runs on push to main.
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      # The project has no build/test/lint scripts: install from the lockfile and
+      # check that scripts and JSON files parse. Chromium is not needed for that.
+      - name: Install dependencies
+        run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+
+      - name: Check scripts and data files
+        run: |
+          node --check scripts/generate-mobile-format.js
+          bash -n scripts/convert-images-to-webp.sh
+          node -e "JSON.parse(require('fs').readFileSync('captions.json','utf8'))"
