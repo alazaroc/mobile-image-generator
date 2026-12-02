@@ -23,7 +23,7 @@
   ],
   "type": "commonjs",
   "engines": {
-    "node": ">=18"
+    "node": ">=26.0.0"
   },
   "dependencies": {
     "puppeteer": "^25.16.0"
