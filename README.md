@@ -7,7 +7,8 @@
 🌐 [Try the interactive UI](https://alazaroc.github.io/mobile-image-generator/mockup.html)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Node](https://img.shields.io/badge/node-%E2%89%A518-brightgreen)
+[![CI](https://github.com/alazaroc/mobile-image-generator/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/alazaroc/mobile-image-generator/actions/workflows/ci.yml)
+![Node](https://img.shields.io/badge/node-%E2%89%A526-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-CLI%20%2B%20HTML-lightgrey)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -39,8 +40,8 @@ You can test it [here](https://alazaroc.github.io/mobile-image-generator/mockup.
 
 ## Requirements
 
-- Node.js ≥ 18
-- `cwebp` — only needed for WebP conversion: `brew install webp`
+- Node.js ≥ 26
+- Tool 2 (WebP conversion) only: `cwebp` (`brew install webp`) and `sips` (built into macOS, so this tool runs on macOS only)
 
 ## Setup
 
