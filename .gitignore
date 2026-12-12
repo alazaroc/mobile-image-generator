@@ -20,3 +20,4 @@ images/original/**
 
 # macOS
 .DS_Store
+*.tsbuildinfo
